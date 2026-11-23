@@ -95,7 +95,7 @@ class TransactionTypedDict(TypedDict):
     label_url: NotRequired[str]
     r"""A URL pointing directly to the label in the format you've set in your settings.
     A value will only be returned if the Transactions has been processed successfully.
-    The URL expires. The `Expires` query parameter gives the expiration time as a Unix timestamp in seconds. Before you download the label, compare `Expires` with the current time. If `Expires` is in the past, call `GET /transactions/{TransactionId}` to get a new `label_url`. If the `Expires` value on the new `label_url` is also in the past, the label file is no longer available. This occurs for labels created more than one year ago. Do not retry.
+    The URL expires. The `Expires` query parameter gives the expiration time as a Unix timestamp in seconds. Before you download the label, compare `Expires` with the current time. If `Expires` is in the past, read the `object_created` value of the transaction. If `object_created` is more than one year ago, the label file is no longer available. Do not call `GET /transactions/{TransactionId}`. If `object_created` is less than one year ago, call `GET /transactions/{TransactionId}` to get a new `label_url`.
     """
     messages: NotRequired[List[ResponseMessageTypedDict]]
     metadata: NotRequired[str]
@@ -154,7 +154,7 @@ class Transaction(BaseModel):
     label_url: Optional[str] = None
     r"""A URL pointing directly to the label in the format you've set in your settings.
     A value will only be returned if the Transactions has been processed successfully.
-    The URL expires. The `Expires` query parameter gives the expiration time as a Unix timestamp in seconds. Before you download the label, compare `Expires` with the current time. If `Expires` is in the past, call `GET /transactions/{TransactionId}` to get a new `label_url`. If the `Expires` value on the new `label_url` is also in the past, the label file is no longer available. This occurs for labels created more than one year ago. Do not retry.
+    The URL expires. The `Expires` query parameter gives the expiration time as a Unix timestamp in seconds. Before you download the label, compare `Expires` with the current time. If `Expires` is in the past, read the `object_created` value of the transaction. If `object_created` is more than one year ago, the label file is no longer available. Do not call `GET /transactions/{TransactionId}`. If `object_created` is less than one year ago, call `GET /transactions/{TransactionId}` to get a new `label_url`.
     """
 
     messages: Optional[List[ResponseMessage]] = None
