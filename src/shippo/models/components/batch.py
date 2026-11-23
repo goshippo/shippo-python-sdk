@@ -66,7 +66,16 @@ class BatchTypedDict(TypedDict):
     """
     batch_shipments: BatchShipmentPaginatedListTypedDict
     label_url: List[str]
-    r"""An array of URLs each pointing to a merged file of 100 labels each"""
+    r"""An array of URLs each pointing to a merged file of 100 labels each.
+    Each file is a PDF file or a ZIP file. The `label_filetype` of the batch and the label formats in the batch set the file type.
+    The file extension in the URL path (`.pdf` or `.zip`) gives the file type.
+
+    Each URL expires. The `Expires` query parameter gives the expiration time as a Unix timestamp in seconds.
+    Before you download a file, compare `Expires` with the current time.
+    If `Expires` is in the past, read the `object_created` value of the batch.
+    If `object_created` is more than one year ago, the file is no longer available. Do not call `GET /batches/{BatchId}`.
+    If `object_created` is less than one year ago, call `GET /batches/{BatchId}` to get new `label_url` values.
+    """
     object_created: str
     r"""Date and time of Batch creation"""
     object_id: str
@@ -105,7 +114,16 @@ class Batch(BaseModel):
     batch_shipments: BatchShipmentPaginatedList
 
     label_url: List[str]
-    r"""An array of URLs each pointing to a merged file of 100 labels each"""
+    r"""An array of URLs each pointing to a merged file of 100 labels each.
+    Each file is a PDF file or a ZIP file. The `label_filetype` of the batch and the label formats in the batch set the file type.
+    The file extension in the URL path (`.pdf` or `.zip`) gives the file type.
+
+    Each URL expires. The `Expires` query parameter gives the expiration time as a Unix timestamp in seconds.
+    Before you download a file, compare `Expires` with the current time.
+    If `Expires` is in the past, read the `object_created` value of the batch.
+    If `object_created` is more than one year ago, the file is no longer available. Do not call `GET /batches/{BatchId}`.
+    If `object_created` is less than one year ago, call `GET /batches/{BatchId}` to get new `label_url` values.
+    """
 
     object_created: str
     r"""Date and time of Batch creation"""
