@@ -2,7 +2,7 @@
 
 ## Overview
 
-A batch is a technique for creating multiple labels at once. Use the  batch object to create and purchase many shipments in two API calls. After creating the batch, retrieve the batch to verify that all shipments are valid. You can add and remove shipments after you have created the batch. When all shipments are valid you can purchase the batch and retrieve all the shipping labels.
+A batch is a technique for creating multiple labels at once. Use the batch object to create and purchase many shipments in two API calls. After creating the batch, retrieve the batch to verify that all shipments are valid. You can add and remove shipments after you have created the batch. When all shipments are valid you can purchase the batch and retrieve all the shipping labels.
 
 ### Available Operations
 
@@ -65,6 +65,8 @@ with Shippo(
 Returns a batch using an object ID.
 
 Batch shipments are displayed 100 at a time. You can iterate through each page using the `?page=` query parameter. You can also filter based on batch shipment status, for example, by passing a query param like `?object_results=creation_failed`.
+
+Use this endpoint to get new `label_url` values when the `Expires` value on the current URLs is in the past. Send one call for each batch. If the batch `object_created` is more than one year ago, this endpoint does not return new URLs.
 
 For more details on filtering results, see our guide on [filtering](https://docs.goshippo.com/docs/api_concepts/filtering/).
 
@@ -276,7 +278,7 @@ with Shippo(
 
 Purchases an existing batch with a status of `VALID`.
 Once you send a POST request to the purchase endpoint the batch status will change to `PURCHASING`.
-When all the shipments are purchased, the status will change to `PURCHASED` and you will receive a `batch_purchased` webhook indicating that the batch has been purchased
+When all the shipments are purchased, the status will change to `PURCHASED` and you will receive a `batch_purchased` webhook indicating that the batch has been purchased.
 
 ### Example Usage
 
