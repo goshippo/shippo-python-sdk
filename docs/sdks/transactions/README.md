@@ -121,7 +121,7 @@ with Shippo(
 ## get
 
 Returns an existing transaction using an object ID.
-Each call returns a new `label_url` with a new expiration time. Use this endpoint to get a new `label_url` when the `Expires` value on the current `label_url` is in the past. Send one call for each transaction.
+Each call returns a new `label_url` with a new expiration time. Use this endpoint to get a new `label_url` when the `Expires` value on the current `label_url` is in the past. Send one call for each transaction. If the transaction `object_created` is more than one year ago, this endpoint does not return a new `label_url`.
 
 ### Example Usage
 

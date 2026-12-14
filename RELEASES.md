@@ -429,3 +429,13 @@ Based on:
 - [python v5.0.0-beta.3] .
 ### Releases
 - [PyPI v5.0.0-beta.3] https://pypi.org/project/shippo/5.0.0-beta.3 - .
+
+## 2026-12-14 00:10:34
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.3 (2.973.1) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [python v5.0.0-beta.4] .
+### Releases
+- [PyPI v5.0.0-beta.4] https://pypi.org/project/shippo/5.0.0-beta.4 - .
